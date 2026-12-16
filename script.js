@@ -13,7 +13,7 @@ const CONFIG = {
   // PLACEHOLDER: replace with your real number.
   // Format: country code + number, digits only, no "+" or spaces.
   // Example for Sierra Leone: 23277123456
-  whatsappNumber: "23200000000",
+  whatsappNumber: "23273334510",
   // PLACEHOLDER: replace with your real email address.
   email: "hello@example.com",
 };
