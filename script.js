@@ -1,45 +1,61 @@
+
 /* =========================================================
-   Creator Academy Store — script.js
+   DigiWarmi — script.js
+   Everything Digital. One Place.
    Vanilla JS, no libraries, no backend, no payment processing.
    Orders are REQUESTS sent by WhatsApp and confirmed by hand.
    ========================================================= */
 "use strict";
 
 /* ---------------------------------------------------------
-   1. SETTINGS — edit these before you go live
+   1. SETTINGS
    --------------------------------------------------------- */
 const CONFIG = {
-  storeName: <title>DigiWarmi | Everything Digital. One Place.</title>
-  // PLACEHOLDER: replace with your real number.
-  // Format: country code + number, digits only, no "+" or spaces.
-  // Example for Sierra Leone: 23277123456
+  storeName: "DigiWarmi",
+  tagline: "Everything Digital. One Place.",
   whatsappNumber: "23273334510",
-  // PLACEHOLDER: replace with your real email address.
   email: "ishmailkamara735@gmail.com",
+  currency: "SLE",
 };
 
 /* ---------------------------------------------------------
    2. CATEGORIES
    --------------------------------------------------------- */
 const CATEGORIES = [
-  { slug: "ebooks-pdf-guides", name: "E-books & PDF guides", icon: "book",
-    blurb: "Practical guides you can read on any phone or computer." },
-  { slug: "content-creation", name: "Content creation resources", icon: "spark",
-    blurb: "Tools and ideas to help you plan and make better content." },
-  { slug: "canva-templates", name: "Canva templates", icon: "layout",
-    blurb: "Ready-to-edit designs for posts, covers and more." },
-  { slug: "social-media", name: "Social media resources", icon: "share",
-    blurb: "Resources to help you grow and manage your pages." },
-  { slug: "video-editing", name: "Video editing resources", icon: "film",
-    blurb: "Resources for people learning to edit videos." },
+  {
+    slug: "ebooks-pdf-guides",
+    name: "E-books & PDF guides",
+    icon: "book",
+    blurb: "Practical guides you can read on any phone or computer."
+  },
+  {
+    slug: "content-creation",
+    name: "Content creation resources",
+    icon: "spark",
+    blurb: "Tools and ideas to help you plan and make better content."
+  },
+  {
+    slug: "canva-templates",
+    name: "Canva templates",
+    icon: "layout",
+    blurb: "Ready-to-edit designs for posts, covers and more."
+  },
+  {
+    slug: "social-media",
+    name: "Social media resources",
+    icon: "share",
+    blurb: "Resources to help you grow and manage your pages."
+  },
+  {
+    slug: "video-editing",
+    name: "Video editing resources",
+    icon: "film",
+    blurb: "Resources for people learning to edit videos."
+  },
 ];
 
 /* ---------------------------------------------------------
    3. PRODUCTS
-   To add a product, copy the block below and change the details.
-   IMPORTANT: Never put the paid file (PDF, etc.) in this folder.
-   GitHub Pages is public. You deliver files privately yourself
-   after you confirm payment.
    --------------------------------------------------------- */
 const PRODUCTS = [
   {
@@ -47,15 +63,12 @@ const PRODUCTS = [
     name: "The Content Creator Starter Kit",
     category: "ebooks-pdf-guides",
     format: "PDF",
-    // PLACEHOLDER PRICE: replace with your real price.
     price: 20,
-currency: "SLE",
+    currency: "SLE",
     short: "A practical guide for people learning content creation and developing their creative skills.",
     description: [
       "A practical guide for people learning content creation and developing their creative skills.",
     ],
-    // Optional: add low-resolution sample page images (NOT the PDF itself),
-    // for example: previewImages: ["previews/page-1.jpg", "previews/page-2.jpg"]
     previewImages: [],
   },
 ];
@@ -68,7 +81,13 @@ const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
 function h(value) {
   return String(value ?? "").replace(/[&<>"']/g, (c) => (
-    { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]
+    {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    }[c]
   ));
 }
 
@@ -87,6 +106,7 @@ const ICONS = {
   info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
   box: '<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',
 };
+
 function icon(name) {
   return `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name] || ""}</svg>`;
 }
@@ -94,16 +114,27 @@ function icon(name) {
 function formatPrice(p) {
   return `${p.currency} ${p.price.toFixed(2)}`;
 }
-function getCategory(slug) { return CATEGORIES.find((c) => c.slug === slug); }
-function getProduct(slug) { return PRODUCTS.find((p) => p.slug === slug); }
-function countIn(slug) { return PRODUCTS.filter((p) => p.category === slug).length; }
+
+function getCategory(slug) {
+  return CATEGORIES.find((c) => c.slug === slug);
+}
+
+function getProduct(slug) {
+  return PRODUCTS.find((p) => p.slug === slug);
+}
+
+function countIn(slug) {
+  return PRODUCTS.filter((p) => p.category === slug).length;
+}
 
 function waLink(text) {
   return `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`;
 }
+
 const GENERAL_MESSAGE = `Hello ${CONFIG.storeName}, I have a question.`;
 
 let toastTimer;
+
 function toast(message) {
   const el = $("#toast");
   el.textContent = message;
@@ -117,7 +148,6 @@ async function copyText(text) {
     await navigator.clipboard.writeText(text);
     toast("Message copied");
   } catch (err) {
-    // Fallback for browsers that block the clipboard API
     const area = document.createElement("textarea");
     area.value = text;
     area.setAttribute("readonly", "");
@@ -125,8 +155,15 @@ async function copyText(text) {
     area.style.opacity = "0";
     document.body.appendChild(area);
     area.select();
+
     let ok = false;
-    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+
+    try {
+      ok = document.execCommand("copy");
+    } catch (e) {
+      ok = false;
+    }
+
     area.remove();
     toast(ok ? "Message copied" : "Could not copy. Please select the text and copy it.");
   }
@@ -139,7 +176,7 @@ function cover(p, size = "") {
   return `
     <div class="cover ${size}" role="img" aria-label="Cover of ${h(p.name)}">
       <span class="cover-tag">${h(p.format)}</span>
-      <span class="cover-brand">CREATOR ACADEMY</span>
+      <span class="cover-brand">DIGIWARMI</span>
       <strong class="cover-title">${h(p.name)}</strong>
       <span class="cover-line"></span>
     </div>`;
@@ -147,6 +184,7 @@ function cover(p, size = "") {
 
 function productCard(p) {
   const cat = getCategory(p.category);
+
   return `
     <article class="product-card">
       <a class="thumb" href="#product-${h(p.slug)}" aria-label="View ${h(p.name)}">${cover(p)}</a>
@@ -178,27 +216,28 @@ function emptyState({ title, text, showAsk = true }) {
 }
 
 /* ---------------------------------------------------------
-   6. PAGES (each returns HTML; a few attach events afterwards)
+   6. PAGES
    --------------------------------------------------------- */
 const app = $("#main");
-const shopState = { q: "" }; // search text lives in memory, not in the URL
+const shopState = { q: "" };
 
 function pageHome() {
   const featured = PRODUCTS.slice(0, 3);
+
   app.innerHTML = `
     <section class="hero">
       <div class="container hero-inner">
         <div>
-          <span class="eyebrow">Digital products for creators</span>
-          <h1>Learn, create and grow with <span>Creator Academy</span></h1>
-          <p class="lead">Practical digital products for people learning content creation. Shop from Sierra Leone or anywhere in the world.</p>
+          <span class="eyebrow">Everything Digital. One Place.</span>
+          <h1>Discover, learn and grow with <span>DigiWarmi</span></h1>
+          <p class="lead">Explore digital products, PDF guides, e-books, templates and creative resources. Shop from Sierra Leone or anywhere in the world.</p>
           <div class="hero-actions">
             <a class="btn btn-light" href="#shop">Browse the shop</a>
             <a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.35)" href="#order-instructions">How to order</a>
           </div>
           <form class="hero-search" id="heroSearch" role="search">
             <label class="sr-only" for="heroQ">Search products</label>
-            <input id="heroQ" type="search" placeholder="Search products..." autocomplete="off">
+            <input id="heroQ" type="search" placeholder="Search digital products..." autocomplete="off">
             <button class="btn" type="submit">Search</button>
           </form>
         </div>
@@ -227,8 +266,8 @@ function pageHome() {
     <section class="section section-alt">
       <div class="container">
         <div class="section-head">
-          <h2>Featured product</h2>
-          <p>Start here if you are new to content creation.</p>
+          <h2>Featured products</h2>
+          <p>Discover useful digital resources to help you learn and grow.</p>
         </div>
         <div class="grid">${featured.map(productCard).join("")}</div>
       </div>
@@ -267,6 +306,7 @@ function pageHome() {
 
 function categoryCard(c) {
   const n = countIn(c.slug);
+
   return `
     <a class="cat-card" href="#category-${h(c.slug)}">
       <span class="cat-icon">${icon(c.icon)}</span>
@@ -289,7 +329,8 @@ function stepsHTML() {
 function pageShop(catSlug = "") {
   const cat = getCategory(catSlug);
   const title = cat ? cat.name : "Shop";
-  const sub = cat ? cat.blurb : "Browse all digital products from Creator Academy.";
+  const sub = cat ? cat.blurb : "Browse all digital products from DigiWarmi.";
+
   app.innerHTML = `
     <section class="page-head">
       <div class="container">
@@ -322,22 +363,42 @@ function pageShop(catSlug = "") {
 
   function update() {
     const q = shopState.q.toLowerCase();
+
     const list = PRODUCTS.filter((p) => {
       if (catSlug && p.category !== catSlug) return false;
       if (!q) return true;
+
       const c = getCategory(p.category);
-      return [p.name, p.short, p.format, c ? c.name : ""].join(" ").toLowerCase().includes(q);
+
+      return [p.name, p.short, p.format, c ? c.name : ""]
+        .join(" ")
+        .toLowerCase()
+        .includes(q);
     });
+
     count.textContent = `${list.length} ${list.length === 1 ? "product" : "products"}${shopState.q ? ` matching "${shopState.q}"` : ""}`;
+
     if (list.length) {
       area.innerHTML = `<div class="grid">${list.map(productCard).join("")}</div>`;
     } else if (shopState.q) {
-      area.innerHTML = emptyState({ title: "No products found", text: "Try a different word, or browse all products.", showAsk: true });
+      area.innerHTML = emptyState({
+        title: "No products found",
+        text: "Try a different word, or browse all products.",
+        showAsk: true
+      });
     } else {
-      area.innerHTML = emptyState({ title: "New products coming soon", text: "This category has no products yet. Message us on WhatsApp to ask what is coming next." });
+      area.innerHTML = emptyState({
+        title: "New products coming soon",
+        text: "This category has no products yet. Message us on WhatsApp to ask what is coming next."
+      });
     }
   }
-  input.addEventListener("input", () => { shopState.q = input.value.trim(); update(); });
+
+  input.addEventListener("input", () => {
+    shopState.q = input.value.trim();
+    update();
+  });
+
   update();
 }
 
@@ -358,7 +419,9 @@ function pageCategories() {
 function pageProduct(slug) {
   const p = getProduct(slug);
   if (!p) return pageNotFound();
+
   const cat = getCategory(p.category);
+
   const previews = p.previewImages && p.previewImages.length
     ? p.previewImages.map((src, i) => `<div class="preview-item"><div class="preview-page"><img src="${h(src)}" alt="Sample page ${i + 1} of ${h(p.name)}" loading="lazy"></div></div>`).join("")
     : `<div class="preview-item"><div class="preview-page" style="padding:0;background:none;border:0;box-shadow:none">${cover(p)}</div></div>
@@ -419,12 +482,26 @@ function pageProduct(slug) {
     </section>`;
 
   const row = $("#previewRow");
-  const scrollBy = (dir) => row.scrollBy({ left: dir * (row.clientWidth * 0.8), behavior: "smooth" });
+
+  const scrollBy = (dir) =>
+    row.scrollBy({
+      left: dir * (row.clientWidth * 0.8),
+      behavior: "smooth"
+    });
+
   $("#prevBtn").addEventListener("click", () => scrollBy(-1));
   $("#nextBtn").addEventListener("click", () => scrollBy(1));
+
   row.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowRight") { e.preventDefault(); scrollBy(1); }
-    if (e.key === "ArrowLeft") { e.preventDefault(); scrollBy(-1); }
+    if (e.key === "ArrowRight") {
+      e.preventDefault();
+      scrollBy(1);
+    }
+
+    if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      scrollBy(-1);
+    }
   });
 }
 
@@ -433,35 +510,39 @@ function pageAbout() {
     <section class="page-head">
       <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb"><a href="#home">Home</a> / About us</nav>
-        <h1 id="pageTitle">About Creator Academy Store</h1>
-        <p>Practical digital products for people learning to create.</p>
+        <h1 id="pageTitle">About DigiWarmi</h1>
+        <p>${h(CONFIG.tagline)}</p>
       </div>
     </section>
+
     <section class="section">
       <div class="container two-col">
         <div class="prose">
           <h2>Who we are</h2>
-          <p>Creator Academy Store is the online shop of Creator Academy. We create and sell digital products that help people learn content creation and build their creative skills.</p>
-          <p>We serve customers in Sierra Leone and around the world. Our products are made to be practical, clear and easy to use on a phone or a computer.</p>
-          <p>We handle every order personally. That means you can talk to a real person before you buy, and we confirm each order ourselves.</p>
+          <p>DigiWarmi is an online marketplace for digital products, e-books, PDF guides, templates and creative resources.</p>
+          <p>We aim to make useful digital resources accessible to customers in Sierra Leone and around the world.</p>
+          <p>Our goal is to provide practical, clear and useful products that people can access on their phones or computers.</p>
+          <p>We handle every order personally. You can ask questions before buying, and we confirm each order ourselves.</p>
         </div>
+
         <div class="card">
           <h3>What you can expect</h3>
           <ul class="contact-list">
-            <li>${icon("book")}<div><strong>Practical products</strong><span>Made for learners who want to start creating.</span></div></li>
+            <li>${icon("book")}<div><strong>Digital products</strong><span>E-books, PDF guides and useful resources.</span></div></li>
             <li>${icon("chat")}<div><strong>Personal service</strong><span>Questions answered directly on WhatsApp.</span></div></li>
             <li>${icon("shield")}<div><strong>Safe ordering</strong><span>No payments are taken on this website.</span></div></li>
           </ul>
         </div>
       </div>
     </section>
+
     <section class="section section-alt">
       <div class="container">
         <div class="section-head center"><h2>Our approach</h2></div>
         <div class="values">
           <div class="card"><h3>Clear</h3><p class="muted">Simple language and straightforward steps.</p></div>
-          <div class="card"><h3>Useful</h3><p class="muted">Products built around skills you can practise.</p></div>
-          <div class="card"><h3>Honest</h3><p class="muted">Clear prices and a personal confirmation for every order.</p></div>
+          <div class="card"><h3>Useful</h3><p class="muted">Resources designed to help people learn and grow.</p></div>
+          <div class="card"><h3>Honest</h3><p class="muted">Clear prices and personal confirmation for every order.</p></div>
         </div>
         <p class="center" style="margin-top:2rem"><a class="btn" href="#shop">Browse the shop</a></p>
       </div>
@@ -474,9 +555,10 @@ function pageContact() {
       <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb"><a href="#home">Home</a> / Contact us</nav>
         <h1 id="pageTitle">Contact us</h1>
-        <p>Questions about a product or an order? We would love to hear from you.</p>
+        <p>Questions about a product or an order? Contact DigiWarmi.</p>
       </div>
     </section>
+
     <section class="section">
       <div class="container two-col">
         <div class="card">
@@ -486,8 +568,9 @@ function pageContact() {
             <li>${icon("mail")}<div><strong>Email</strong><span>${h(CONFIG.email)}</span></div></li>
             <li>${icon("globe")}<div><strong>Serving</strong><span>Sierra Leone and customers worldwide</span></div></li>
           </ul>
-          <p class="muted small" style="margin-top:1.25rem">WhatsApp is the fastest way to reach us and to place an order request.</p>
+          <p class="muted small" style="margin-top:1.25rem">WhatsApp is the fastest way to reach us and place an order request.</p>
         </div>
+
         <form class="card" id="contactForm" novalidate>
           <h3>Send a message on WhatsApp</h3>
           <label class="field"><span>Your name <em>(required)</em></span><input type="text" id="cName" autocomplete="name" required></label>
@@ -499,15 +582,29 @@ function pageContact() {
       </div>
     </section>`;
 
-  const name = $("#cName"), msg = $("#cMsg"), send = $("#cSend"), err = $("#cError");
+  const name = $("#cName");
+  const msg = $("#cMsg");
+  const send = $("#cSend");
+  const err = $("#cError");
+
   function build() {
     const text = `Hello ${CONFIG.storeName}, my name is ${name.value.trim() || "[name]"}.\n\n${msg.value.trim()}`;
     send.href = waLink(text);
   }
-  [name, msg].forEach((el) => el.addEventListener("input", () => { build(); err.hidden = true; }));
+
+  [name, msg].forEach((el) => el.addEventListener("input", () => {
+    build();
+    err.hidden = true;
+  }));
+
   send.addEventListener("click", (e) => {
-    if (!name.value.trim() || !msg.value.trim()) { e.preventDefault(); err.hidden = false; (name.value.trim() ? msg : name).focus(); }
+    if (!name.value.trim() || !msg.value.trim()) {
+      e.preventDefault();
+      err.hidden = false;
+      (name.value.trim() ? msg : name).focus();
+    }
   });
+
   build();
 }
 
@@ -519,6 +616,7 @@ function pageOrderInstructions() {
     ["Can I order from outside Sierra Leone?", "Yes. We serve customers in Sierra Leone and internationally. Tell us your country in your request and we will explain the payment options available to you."],
     ["I have a question before ordering.", "Message us on WhatsApp. We are happy to answer before you decide."],
   ];
+
   app.innerHTML = `
     <section class="page-head">
       <div class="container">
@@ -527,18 +625,21 @@ function pageOrderInstructions() {
         <p>Follow these steps to request your product.</p>
       </div>
     </section>
+
     <section class="section">
       <div class="container">
         ${stepsHTML()}
         <div class="notice" style="margin-top:1.5rem">${icon("shield")}<p><strong>Stay safe.</strong> Only follow payment instructions that come from our official WhatsApp number or contact details shown on this website. We will never ask for your passwords.</p></div>
       </div>
     </section>
+
     <section class="section section-alt">
       <div class="container prose">
         <h2>Common questions</h2>
         ${faqs.map(([q, a]) => `<details class="faq"><summary>${h(q)}</summary><p>${h(a)}</p></details>`).join("")}
       </div>
     </section>
+
     <section class="section">
       <div class="container center">
         <a class="btn" href="#shop">Start shopping</a>
@@ -551,50 +652,104 @@ function pageNotFound() {
   app.innerHTML = `
     <section class="section">
       <div class="container">
-        ${emptyState({ title: "Page not found", text: "That page or product does not exist. Try the shop instead.", showAsk: false })}
+        ${emptyState({
+          title: "Page not found",
+          text: "That page or product does not exist. Try the shop instead.",
+          showAsk: false
+        })}
       </div>
     </section>`;
+
   document.title = `Page not found | ${CONFIG.storeName}`;
 }
 
 /* ---------------------------------------------------------
-   7. ROUTER  (hash based: works on GitHub Pages with no setup)
-      #home  #shop  #categories  #category-<slug>
-      #product-<slug>  #about  #contact  #order-instructions
+   7. ROUTER
    --------------------------------------------------------- */
 function route() {
   const hash = location.hash.replace(/^#/, "") || "home";
+
   let active = "home";
   let title = "";
 
-  if (hash === "home") { pageHome(); }
-  else if (hash === "shop") { pageShop(""); active = "shop"; title = "Shop"; }
-  else if (hash === "categories") { pageCategories(); active = "categories"; title = "Categories"; }
+  if (hash === "home") {
+    pageHome();
+  }
+  else if (hash === "shop") {
+    pageShop("");
+    active = "shop";
+    title = "Shop";
+  }
+  else if (hash === "categories") {
+    pageCategories();
+    active = "categories";
+    title = "Categories";
+  }
   else if (hash.startsWith("category-")) {
     const slug = hash.slice("category-".length);
     const cat = getCategory(slug);
-    if (cat) { pageShop(slug); active = "categories"; title = cat.name; } else { pageNotFound(); }
+
+    if (cat) {
+      pageShop(slug);
+      active = "categories";
+      title = cat.name;
+    } else {
+      pageNotFound();
+    }
   }
   else if (hash.startsWith("product-")) {
     const p = getProduct(hash.slice("product-".length));
-    if (p) { pageProduct(p.slug); active = "shop"; title = p.name; } else { pageNotFound(); }
-  }
-  else if (hash === "about") { pageAbout(); active = "about"; title = "About us"; }
-  else if (hash === "contact") { pageContact(); active = "contact"; title = "Contact us"; }
-  else if (hash === "order-instructions") { pageOrderInstructions(); active = "order-instructions"; title = "Order instructions"; }
-  else { pageNotFound(); active = ""; }
 
-  if (title) document.title = `${title} | ${CONFIG.storeName}`;
-  else if (hash === "home") document.title = `${CONFIG.storeName} | Digital Products for Creators`;
+    if (p) {
+      pageProduct(p.slug);
+      active = "shop";
+      title = p.name;
+    } else {
+      pageNotFound();
+    }
+  }
+  else if (hash === "about") {
+    pageAbout();
+    active = "about";
+    title = "About us";
+  }
+  else if (hash === "contact") {
+    pageContact();
+    active = "contact";
+    title = "Contact us";
+  }
+  else if (hash === "order-instructions") {
+    pageOrderInstructions();
+    active = "order-instructions";
+    title = "Order instructions";
+  }
+  else {
+    pageNotFound();
+    active = "";
+  }
+
+  if (title) {
+    document.title = `${title} | ${CONFIG.storeName}`;
+  }
+  else if (hash === "home") {
+    document.title = `${CONFIG.storeName} | ${CONFIG.tagline}`;
+  }
 
   $$("#mainNav a[data-route]").forEach((a) => {
     const on = a.dataset.route === active;
+
     a.classList.toggle("active", on);
-    if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+
+    if (on) {
+      a.setAttribute("aria-current", "page");
+    } else {
+      a.removeAttribute("aria-current");
+    }
   });
 
   closeMenu();
   wireGeneralWhatsApp();
+
   window.scrollTo(0, 0);
   app.focus({ preventScroll: true });
 }
@@ -604,22 +759,31 @@ function route() {
    --------------------------------------------------------- */
 const menuBtn = $("#menuBtn");
 const nav = $("#mainNav");
+
 function closeMenu() {
   nav.classList.remove("open");
   menuBtn.setAttribute("aria-expanded", "false");
 }
+
 menuBtn.addEventListener("click", () => {
   const open = nav.classList.toggle("open");
   menuBtn.setAttribute("aria-expanded", String(open));
 });
-document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMenu(); });
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeMenu();
+});
+
 document.addEventListener("click", (e) => {
   if (!nav.classList.contains("open")) return;
-  if (!nav.contains(e.target) && !menuBtn.contains(e.target)) closeMenu();
+
+  if (!nav.contains(e.target) && !menuBtn.contains(e.target)) {
+    closeMenu();
+  }
 });
 
 /* ---------------------------------------------------------
-   9. ORDER REQUEST DIALOG  (builds a WhatsApp message only)
+   9. ORDER REQUEST DIALOG
    --------------------------------------------------------- */
 const dialog = $("#orderDialog");
 const oName = $("#orderName");
@@ -627,10 +791,12 @@ const oCountry = $("#orderCountry");
 const oNote = $("#orderNote");
 const oSend = $("#orderSend");
 const oError = $("#orderError");
+
 let currentProduct = null;
 
 function buildOrderMessage() {
   const p = currentProduct;
+
   const lines = [
     `Hello ${CONFIG.storeName}, I would like to request an order.`,
     "",
@@ -639,61 +805,126 @@ function buildOrderMessage() {
     `Price: ${formatPrice(p)}`,
     `Name: ${oName.value.trim() || "[your name]"}`,
   ];
-  if (oCountry.value.trim()) lines.push(`Country: ${oCountry.value.trim()}`);
-  if (oNote.value.trim()) lines.push(`Note: ${oNote.value.trim()}`);
-  lines.push("", "Please confirm availability and send me the payment details. Thank you!");
+
+  if (oCountry.value.trim()) {
+    lines.push(`Country: ${oCountry.value.trim()}`);
+  }
+
+  if (oNote.value.trim()) {
+    lines.push(`Note: ${oNote.value.trim()}`);
+  }
+
+  lines.push(
+    "",
+    "Please confirm availability and send me the payment details. Thank you!"
+  );
+
   return lines.join("\n");
 }
+
 function refreshOrder() {
   if (!currentProduct) return;
+
   const text = buildOrderMessage();
+
   $("#orderPreview").textContent = text;
   oSend.href = waLink(text);
 }
+
 function openOrder(slug) {
   const p = getProduct(slug);
+
   if (!p) return;
+
   currentProduct = p;
+
   $("#orderProduct").textContent = `${p.name} · ${formatPrice(p)}`;
+
   oError.hidden = true;
+
   refreshOrder();
-  if (typeof dialog.showModal === "function") dialog.showModal(); else dialog.setAttribute("open", "");
+
+  if (typeof dialog.showModal === "function") {
+    dialog.showModal();
+  } else {
+    dialog.setAttribute("open", "");
+  }
+
   oName.focus();
 }
+
 function closeOrder() {
-  if (typeof dialog.close === "function") dialog.close(); else dialog.removeAttribute("open");
+  if (typeof dialog.close === "function") {
+    dialog.close();
+  } else {
+    dialog.removeAttribute("open");
+  }
 }
-[oName, oCountry, oNote].forEach((el) => el.addEventListener("input", () => { refreshOrder(); oError.hidden = true; }));
+
+[oName, oCountry, oNote].forEach((el) =>
+  el.addEventListener("input", () => {
+    refreshOrder();
+    oError.hidden = true;
+  })
+);
+
 oSend.addEventListener("click", (e) => {
-  if (!oName.value.trim()) { e.preventDefault(); oError.hidden = false; oName.focus(); return; }
+  if (!oName.value.trim()) {
+    e.preventDefault();
+    oError.hidden = false;
+    oName.focus();
+    return;
+  }
+
   setTimeout(closeOrder, 300);
 });
-$("#orderCopy").addEventListener("click", () => copyText(buildOrderMessage()));
-$("#orderClose").addEventListener("click", closeOrder);
-$("#orderForm").addEventListener("submit", (e) => e.preventDefault());
-dialog.addEventListener("click", (e) => { if (e.target === dialog) closeOrder(); }); // click on backdrop
 
-// Any button with data-order opens the dialog (works for cards added later too)
+$("#orderCopy").addEventListener("click", () =>
+  copyText(buildOrderMessage())
+);
+
+$("#orderClose").addEventListener("click", closeOrder);
+
+$("#orderForm").addEventListener("submit", (e) =>
+  e.preventDefault()
+);
+
+dialog.addEventListener("click", (e) => {
+  if (e.target === dialog) closeOrder();
+});
+
 document.addEventListener("click", (e) => {
   const btn = e.target.closest("[data-order]");
-  if (btn) openOrder(btn.dataset.order);
+
+  if (btn) {
+    openOrder(btn.dataset.order);
+  }
 });
 
 /* ---------------------------------------------------------
    10. START-UP
    --------------------------------------------------------- */
 function wireGeneralWhatsApp() {
-  $$("[data-wa-general]").forEach((a) => { a.href = waLink(GENERAL_MESSAGE); });
+  $$("[data-wa-general]").forEach((a) => {
+    a.href = waLink(GENERAL_MESSAGE);
+  });
 }
 
 function init() {
   $("#year").textContent = new Date().getFullYear();
+
   $("#footerCategories").innerHTML = CATEGORIES
-    .map((c) => `<li><a href="#category-${h(c.slug)}">${h(c.name)}</a></li>`).join("");
+    .map((c) => `<li><a href="#category-${h(c.slug)}">${h(c.name)}</a></li>`)
+    .join("");
+
   $("#footerEmail").textContent = CONFIG.email;
+
   $("#navWhatsApp").href = waLink(GENERAL_MESSAGE);
   $("#footerWhatsApp").href = waLink(GENERAL_MESSAGE);
+
   window.addEventListener("hashchange", route);
+
   route();
 }
+
 init();
