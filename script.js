@@ -9,7 +9,7 @@
    1. SETTINGS — edit these before you go live
    --------------------------------------------------------- */
 const CONFIG = {
-  storeName: "Creator Academy Store",
+  storeName: <title>DigiWarmi | Everything Digital. One Place.</title>
   // PLACEHOLDER: replace with your real number.
   // Format: country code + number, digits only, no "+" or spaces.
   // Example for Sierra Leone: 23277123456
