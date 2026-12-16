@@ -48,8 +48,8 @@ const PRODUCTS = [
     category: "ebooks-pdf-guides",
     format: "PDF",
     // PLACEHOLDER PRICE: replace with your real price.
-    price: 5.0,
-    currency: "USD",
+    price: 20,
+currency: "SLE",
     short: "A practical guide for people learning content creation and developing their creative skills.",
     description: [
       "A practical guide for people learning content creation and developing their creative skills.",
