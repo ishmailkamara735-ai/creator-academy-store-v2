@@ -71,6 +71,19 @@ const PRODUCTS = [
     ],
     previewImages: [],
   },
+  {
+    slug: "30-day-content-planner",
+    name: "30-Day Content Planner",
+    category: "content-creation",
+    format: "PDF",
+    price: 25,
+    currency: "SLE",
+    short: "A 30-day workbook with daily content ideas, a calendar, worksheets and trackers for beginner creators and small businesses.",
+    description: [
+      "A 30-day workbook with daily content ideas, a calendar, worksheets and trackers for beginner creators and small businesses.",
+    ],
+    previewImages: [],
+  },
 ];
 
 /* ---------------------------------------------------------
