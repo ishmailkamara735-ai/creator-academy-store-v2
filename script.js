@@ -102,6 +102,24 @@ const PRODUCTS = [
       "previews/website-course/sample-lesson.jpg",
     ],
   },
+  {
+    slug: "canva-mastery",
+    name: "CANVA MASTERY: The Complete Beginner-to-Advanced Guide to Canva",
+    category: "ebooks-pdf-guides",
+    format: "EPUB",
+    price: 60,
+    currency: "SLE",
+    short: "The Complete Beginner-to-Advanced Guide to Canva: learn design basics, flyers, logos, social media, YouTube thumbnails, presentations, digital products and how to start a design business.",
+    description: [
+      "CANVA MASTERY \u2013 The Complete Beginner-to-Advanced Guide to Canva.",
+      "A complete e-book for beginners, students, content creators, entrepreneurs and freelancers. 12 chapters with step-by-step lessons for phone and computer, examples, common mistakes, exercises and summaries, plus a glossary and a final project to build a full brand identity. It explains which Canva features are free and which need Canva Pro. An independent guide, not affiliated with Canva. No income is promised; results depend on your practice.",
+    ],
+    previewImages: [
+      "previews/canva-mastery/cover.jpg",
+      "previews/canva-mastery/contents.jpg",
+      "previews/canva-mastery/sample-lesson.jpg",
+    ],
+  },
 ];
 
 /* ---------------------------------------------------------
