@@ -192,9 +192,8 @@ main:focus { outline: none; }
 .cat-count { margin-top: auto; padding-top: .5rem; font-size: .85rem; font-weight: 700; color: var(--blue-700); }
 
 /* ---------- Product cards ---------- */
-.grid { display: grid; gap: 1.25rem; grid-template-columns: 1fr; }
-@media (min-width: 560px) { .grid { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 960px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+/* Products are listed one after the other, in a single column. */
+.grid { display: grid; gap: 1.25rem; grid-template-columns: 1fr; max-width: 720px; margin-inline: auto; }
 
 .product-card { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); transition: transform .18s ease, box-shadow .18s ease; }
 .product-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
