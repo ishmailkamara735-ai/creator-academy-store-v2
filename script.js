@@ -84,6 +84,24 @@ const PRODUCTS = [
     ],
     previewImages: [],
   },
+  {
+    slug: "how-to-build-a-website-course",
+    name: "How to Build a Website: Complete Beginner's Course",
+    category: "ebooks-pdf-guides",
+    format: "PDF",
+    price: 50,
+    currency: "SLE",
+    short: "A step-by-step beginner course in 13 modules: learn HTML, CSS and JavaScript, build a mobile-friendly website and publish it free with GitHub Pages.",
+    description: [
+      "A step-by-step beginner course in 13 modules: learn HTML, CSS and JavaScript, build a mobile-friendly website and publish it free with GitHub Pages.",
+      "Covers how websites work, domains and hosting, planning and design, images, buttons, links and navigation, managing and updating your site, common mistakes and fixes, and how to use website skills to earn from your work. Every module has objectives, examples, exercises, revision notes and a mini assignment, plus a final project, cheat sheets, an answer key and a certificate page. Works on a phone or a computer. No income is promised; results depend on your practice.",
+    ],
+    previewImages: [
+      "previews/website-course/cover.jpg",
+      "previews/website-course/contents.jpg",
+      "previews/website-course/sample-lesson.jpg",
+    ],
+  },
 ];
 
 /* ---------------------------------------------------------
