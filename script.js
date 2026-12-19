@@ -104,15 +104,38 @@ const PRODUCTS = [
   },
   {
     slug: "canva-mastery",
-    name: "CANVA MASTERY: The Complete Beginner-to-Advanced Guide to Canva",
+    name: "Canva Mastery \u2013 Creator Academy",
     category: "ebooks-pdf-guides",
     format: "EPUB",
     price: 60,
     currency: "SLE",
-    short: "The Complete Beginner-to-Advanced Guide to Canva: learn design basics, flyers, logos, social media, YouTube thumbnails, presentations, digital products and how to start a design business.",
+    downloadUrl: "downloads/canva-mastery-creator-academy.epub",
+    downloadName: "Canva Mastery - Creator Academy.epub",
+    mockup: "previews/canva-mastery/mockup.jpg",
+    short: "The Complete Beginner-to-Advanced Guide to Canva: design basics, flyers, logos, social media, YouTube thumbnails, presentations, digital products and how to start a design business.",
     description: [
       "CANVA MASTERY \u2013 The Complete Beginner-to-Advanced Guide to Canva.",
       "A complete e-book for beginners, students, content creators, entrepreneurs and freelancers. 12 chapters with step-by-step lessons for phone and computer, examples, common mistakes, exercises and summaries, plus a glossary and a final project to build a full brand identity. It explains which Canva features are free and which need Canva Pro. An independent guide, not affiliated with Canva. No income is promised; results depend on your practice.",
+    ],
+    learn: [
+      "How Canva works and how to find your way around on a phone or a computer",
+      "Graphic design basics: hierarchy, contrast, alignment, colour and fonts",
+      "How to design professional flyers and posters, ready to share or print",
+      "How to create a logo and a simple brand identity",
+      "Social media graphics, carousels and story templates",
+      "YouTube thumbnails and channel banners that get noticed",
+      "Presentations, documents, worksheets and CVs",
+      "How to make and package digital products with Canva",
+      "Canva AI tools and advanced features, and what is free or Pro",
+      "How to start a design business step by step",
+    ],
+    benefits: [
+      "Written for complete beginners, with no design experience needed",
+      "Instructions for both phones and computers",
+      "Exercises, quizzes and a final brand project to practise",
+      "Free and Pro features clearly marked",
+      "Glossary and quick-reference pages",
+      "Reads on Android, iPhone, tablets and computers",
     ],
     previewImages: [
       "previews/canva-mastery/cover.jpg",
@@ -162,6 +185,14 @@ function icon(name) {
 
 function formatPrice(p) {
   return `${p.currency} ${p.price.toFixed(2)}`;
+}
+
+function priceLabel(p) {
+  return p.downloadUrl ? "Instant download" : formatPrice(p);
+}
+
+function downloadLink(p, cls, label) {
+  return `<a class="btn ${cls}" href="${h(p.downloadUrl)}" download="${h(p.downloadName || "")}" type="application/epub+zip" rel="noopener">${label}</a>`;
 }
 
 function getCategory(slug) {
@@ -244,10 +275,10 @@ function productCard(p) {
         </div>
         <h3><a href="#product-${h(p.slug)}">${h(p.name)}</a></h3>
         <p>${h(p.short)}</p>
-        <span class="price">${h(formatPrice(p))}</span>
+        <span class="price">${h(priceLabel(p))}</span>
         <div class="card-actions">
           <a class="btn btn-ghost btn-small" href="#product-${h(p.slug)}">Details</a>
-          <button class="btn btn-small" type="button" data-order="${h(p.slug)}">Order</button>
+          ${p.downloadUrl ? downloadLink(p, "btn-small", "Download") : `<button class="btn btn-small" type="button" data-order="${h(p.slug)}">Order</button>`}
         </div>
       </div>
     </article>`;
@@ -485,35 +516,58 @@ function pageProduct(slug) {
     <div class="container" style="padding-top:1.25rem">
       <nav class="breadcrumb on-light" aria-label="Breadcrumb"><a href="#home">Home</a> / <a href="#shop">Shop</a>${cat ? ` / <a href="#category-${h(cat.slug)}">${h(cat.name)}</a>` : ""} / ${h(p.name)}</nav>
       <div class="detail">
-        <div class="detail-media">${cover(p, "large")}</div>
+        <div class="detail-media">${p.mockup ? `<img class="detail-mockup" src="${h(p.mockup)}" alt="Mockup of the ${h(p.name)} e-book on a phone and as a book cover" width="1200" height="1200">` : cover(p, "large")}</div>
         <div class="detail-info">
           <div class="badges">
             <span class="badge badge-solid">${h(p.format)}</span>
             ${cat ? `<a class="badge" href="#category-${h(cat.slug)}" style="text-decoration:none">${h(cat.name)}</a>` : ""}
           </div>
           <h1 id="pageTitle">${h(p.name)}</h1>
-          <span class="price">${h(formatPrice(p))}</span>
+          <span class="price">${h(priceLabel(p))}</span>
           ${p.description.map((d) => `<p>${h(d)}</p>`).join("")}
+          ${p.downloadUrl ? `
+          <div class="detail-actions detail-actions-download">
+            ${downloadLink(p, "btn-download", "&#8681; Download the EPUB e-book")}
+            <a class="btn btn-wa" href="${h(waLink(`Hello ${CONFIG.storeName}, I have a question about "${p.name}".`))}" target="_blank" rel="noopener">Ask a question</a>
+          </div>
+          <div class="notice">${icon("info")}<p><strong>How to open it.</strong> Tap Download. On iPhone and iPad, choose Books (Apple Books) when asked, or open the file from Files. On Android, open it with Google Play Books, ReadEra or any EPUB reader. On a computer, use a reader such as Calibre, Thorium, or the Books app on Mac. If it does not open, message us on WhatsApp.</p></div>` : `
           <div class="detail-actions">
             <button class="btn" type="button" data-order="${h(p.slug)}">Request this order</button>
             <a class="btn btn-wa" href="${h(waLink(`Hello ${CONFIG.storeName}, I have a question about "${p.name}".`))}" target="_blank" rel="noopener">Ask a question</a>
           </div>
-          <div class="notice">${icon("info")}<p><strong>This is an order request, not an instant download.</strong> We confirm your order personally, share payment details, and send your file privately once payment is verified.</p></div>
+          <div class="notice">${icon("info")}<p><strong>This is an order request, not an instant download.</strong> We confirm your order personally, share payment details, and send your file privately once payment is verified.</p></div>`}
           <dl class="spec">
             <div><dt>Format</dt><dd>${h(p.format)}</dd></div>
             <div><dt>Type</dt><dd>Digital product</dd></div>
-            <div><dt>Delivery</dt><dd>Private, after payment is confirmed</dd></div>
+            <div><dt>Delivery</dt><dd>${p.downloadUrl ? "Instant download from this page" : "Private, after payment is confirmed"}</dd></div>
             <div><dt>Available to</dt><dd>Sierra Leone and worldwide</dd></div>
           </dl>
         </div>
       </div>
     </div>
 
+    ${p.learn && p.learn.length ? `
+    <section class="section" aria-labelledby="learnHeading">
+      <div class="container">
+        <div class="learn-grid">
+          <div>
+            <h2 id="learnHeading">What you will learn</h2>
+            <ul class="tick-list">${p.learn.map((x) => `<li>${h(x)}</li>`).join("")}</ul>
+          </div>
+          <div class="benefit-box">
+            <h2>Key benefits</h2>
+            <ul class="tick-list">${(p.benefits || []).map((x) => `<li>${h(x)}</li>`).join("")}</ul>
+            ${p.downloadUrl ? downloadLink(p, "btn-download", "&#8681; Download the EPUB e-book") : ""}
+          </div>
+        </div>
+      </div>
+    </section>` : ""}
+
     <section class="section section-alt" aria-labelledby="previewHeading">
       <div class="container">
         <div class="section-head">
           <h2 id="previewHeading">Product preview</h2>
-          <p>A look at what you are getting before you order.</p>
+          <p>${p.downloadUrl ? "A look at what you are getting." : "A look at what you are getting before you order."}</p>
         </div>
         <div class="preview-row" id="previewRow" tabindex="0" aria-label="Product preview. Scroll sideways to see more.">${previews}</div>
         <div class="preview-nav">
