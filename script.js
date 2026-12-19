@@ -109,8 +109,6 @@ const PRODUCTS = [
     format: "EPUB",
     price: 60,
     currency: "SLE",
-    downloadUrl: "downloads/canva-mastery-creator-academy.epub",
-    downloadName: "Canva Mastery - Creator Academy.epub",
     mockup: "previews/canva-mastery/mockup.jpg",
     short: "The Complete Beginner-to-Advanced Guide to Canva: design basics, flyers, logos, social media, YouTube thumbnails, presentations, digital products and how to start a design business.",
     description: [
